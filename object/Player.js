@@ -8,6 +8,7 @@ class Player extends Phaser.GameObjects.Rectangle {
     super(scene, x, y, width, height, color);
     // Ajout comme élément de scène
     scene.add.existing(this);
+    scene.physics.add.existing(this);
   }
   moveLeft() {
     this.x -= 10;

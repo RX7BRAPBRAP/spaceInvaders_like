@@ -8,4 +8,11 @@ export default {
     height: 600,
     autoCenter: Phaser.Scale.Center.CENTER_BOTH,
   },
+  physics: {
+    default: "arcade",
+    arcade: {
+      debug: false,
+      gravity: { y: 0 },
+    },
+  },
 };
