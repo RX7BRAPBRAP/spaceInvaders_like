@@ -9,6 +9,7 @@ class Player extends Phaser.GameObjects.Rectangle {
     // Ajout comme élément de scène
     scene.add.existing(this);
     scene.physics.add.existing(this);
+    this.body.setCollideWorldBounds(true); // true if the Body should collide with the world bounds, otherwise false
   }
   moveLeft() {
     this.x -= 10;
