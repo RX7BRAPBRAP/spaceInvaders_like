@@ -10,5 +10,13 @@ class Play extends Phaser.Scene {
       right: Phaser.Input.Keyboard.KeyCodes.D,
     });
   }
+  // maj des deplacements
+  update() {
+    if (this.keys.left.isDown && this.keys.right.isUp) {
+      this.player.moveLeft();
+    } else if (this.keys.right.isDown && this.keys.left.isUp) {
+      this.player.moveRight();
+    }
+  }
 }
 export default Play;
