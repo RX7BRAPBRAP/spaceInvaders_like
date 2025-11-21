@@ -18,11 +18,19 @@ class LaserGroup extends Phaser.GameObjects.Group {
 
     // Pour reinitialiser la position du laser disponible qu'on récupère
     if (laser) {
-      laser.setPositon(x, y);
-      laser.twin.add({
+      laser.setActive(true);
+      laser.setVisible(true);
+
+      laser.setPosition(x, y);
+
+      laser.scene.tweens.add({
         targets: laser,
         y: 0,
         duration: 1000,
+        ease: "Linear",
+        onComplete() {
+          this.remove(laser, true, false);
+        },
       });
     }
   }
