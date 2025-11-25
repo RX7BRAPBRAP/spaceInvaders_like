@@ -6,7 +6,8 @@ class LaserGroup extends Phaser.GameObjects.Group {
     const groupConfig = {
       classType: Laser,
       maxSize: size,
-      runChildUpdate: false,
+      active: false,
+      visible: false,
     };
 
     super(scene, groupConfig);
@@ -29,7 +30,10 @@ class LaserGroup extends Phaser.GameObjects.Group {
         duration: 1000,
         ease: "Linear",
         onComplete() {
-          this.remove(laser, true, false);
+          this.remove(laser, true, true);
+          laser.setActive(false);
+          laser.setVisible(false);
+          this.add(laser);
         },
       });
     }

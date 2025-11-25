@@ -12,6 +12,10 @@ class Play extends Phaser.Scene {
       right: Phaser.Input.Keyboard.KeyCodes.D,
       fire: Phaser.Input.Keyboard.KeyCodes.SPACE,
     });
+
+    this.input.keyboard.on("keydown-SPACE", () => {
+      this.handleFire();
+    });
   }
   // maj des deplacements
   update() {
@@ -20,10 +24,6 @@ class Play extends Phaser.Scene {
     }
     if (this.keys.right.isDown && this.keys.left.isUp) {
       this.player.moveRight();
-    }
-
-    if (this.keys.fire.isDown) {
-      this.handleFire();
     }
   }
   handleFire() {
