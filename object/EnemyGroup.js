@@ -56,7 +56,7 @@ class EnemyGroup extends Phaser.GameObjects.Group {
     const enemiesCopy = [...this.getChildren()];
 
     this.scene.tweens.add({
-      targets: this.getChildren(),
+      targets: enemiesCopy,
       y: `+=${this.radius * 3}`,
       duration: 1000,
       ease: "Quadratic.InOut",
