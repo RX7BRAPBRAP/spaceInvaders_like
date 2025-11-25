@@ -1,11 +1,14 @@
 import Phaser from "phaser";
 import Player from "/working/math0097/r301-js-invaders/object/Player.js";
 import LaserGroup from "/working/math0097/r301-js-invaders/object/LaserGroup.js";
-
+import EnemyGroup from "/working/math0097/r301-js-invaders/object/EnemyGroup.js";
 class Play extends Phaser.Scene {
   create() {
     this.player = new Player(this);
     this.lasers = new LaserGroup(this);
+    this.enemies = new EnemyGroup(this, 60, 20);
+    this.enemies.start();
+
     // enregistrement des touches Q et D
     this.keys = this.input.keyboard.addKeys({
       left: Phaser.Input.Keyboard.KeyCodes.Q,
