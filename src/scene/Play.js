@@ -6,8 +6,16 @@ class Play extends Phaser.Scene {
   create() {
     this.player = new Player(this);
     this.lasers = new LaserGroup(this);
-    this.enemies = new EnemyGroup(this, 60, 20);
+    this.enemies = new EnemyGroup(this, 10, 20);
     this.enemies.start();
+
+    this.physics.add.overlap(
+      this.lasers,
+      this.enemies,
+      this.handleCollision,
+      null,
+      this,
+    );
 
     // enregistrement des touches Q et D
     this.keys = this.input.keyboard.addKeys({
@@ -32,6 +40,10 @@ class Play extends Phaser.Scene {
   handleFire() {
     this.cameras.main.flash(200, 255, 255, 255);
     this.lasers.fire(this.player.x, this.player.y);
+  }
+  handleCollision(laser, enemy) {
+    this.lasers.remove(laser, true, true);
+    this.enemies.remove(enemy, true, true);
   }
 }
 export default Play;
