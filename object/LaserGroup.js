@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import Laser from "/working/math0097/r301-js-invaders/object/Laser.js";
+import Laser from "../object/Laser.js";
 
 class LaserGroup extends Phaser.GameObjects.Group {
   constructor(scene, size = 5) {

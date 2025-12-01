@@ -1,7 +1,7 @@
 import Phaser from "phaser";
-import Player from "/working/math0097/r301-js-invaders/object/Player.js";
-import LaserGroup from "/working/math0097/r301-js-invaders/object/LaserGroup.js";
-import EnemyGroup from "/working/math0097/r301-js-invaders/object/EnemyGroup.js";
+import Player from "../../object/Player.js";
+import LaserGroup from "../../object/LaserGroup.js";
+import EnemyGroup from "../../object/EnemyGroup.js";
 class Play extends Phaser.Scene {
   create() {
     this.player = new Player(this);

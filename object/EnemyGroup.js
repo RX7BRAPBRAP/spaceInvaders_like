@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import Enemy from "/working/math0097/r301-js-invaders/object/Enemy.js";
+import Enemy from "../object/Enemy.js";
 
 class EnemyGroup extends Phaser.GameObjects.Group {
   constructor(scene, size = 60, radius = 20) {
