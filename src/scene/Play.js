@@ -2,12 +2,21 @@ import Phaser from "phaser";
 import Player from "../../object/Player.js";
 import LaserGroup from "../../object/LaserGroup.js";
 import EnemyGroup from "../../object/EnemyGroup.js";
+import BonusGroup from "../../object/BonusGroup.js";
 class Play extends Phaser.Scene {
   create() {
     this.player = new Player(this);
     this.lasers = new LaserGroup(this);
     this.enemies = new EnemyGroup(this, 10, 20);
     this.enemies.start();
+
+    this.physics.add.overlap(
+      this.lasers,
+      this.enemies,
+      this.handleLaserCollision,
+      null,
+      this,
+    );
 
     this.score = 0;
     this.lives = 3;
@@ -20,10 +29,13 @@ class Play extends Phaser.Scene {
       fill: "#fff",
     });
 
+    this.bonusGroup = new BonusGroup(this);
+    this.bonusGroup.start();
+
     this.physics.add.overlap(
-      this.lasers,
-      this.enemies,
-      this.handleCollision,
+      this.player,
+      this.bonusGroup,
+      this.handleBonusCollision,
       null,
       this,
     );
@@ -55,10 +67,17 @@ class Play extends Phaser.Scene {
     this.cameras.main.flash(200, 255, 255, 255);
     this.lasers.fire(this.player.x, this.player.y);
   }
-  handleCollision(laser, enemy) {
+  handleLaserCollision(laser, enemy) {
     this.lasers.remove(laser, true, true);
     this.enemies.remove(enemy, true, true);
     this.score += 10;
+    this.scoreText.setText(`Score: ${this.score}`);
+  }
+
+  handleBonusCollision(player, bonus) {
+    this.bonusGroup.remove(bonus, true, true);
+
+    this.score += 50;
     this.scoreText.setText(`Score: ${this.score}`);
   }
 

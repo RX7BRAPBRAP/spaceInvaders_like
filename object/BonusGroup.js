@@ -40,7 +40,7 @@ class BonusGroup extends Phaser.GameObjects.Group {
       this.scene.tweens.add({
         targets: bonus,
         y: this.scene.scale.height + 20,
-        duration: 1000,
+        duration: 4000,
         ease: "Linear",
         onComplete: () => {
           this.remove(bonus, true, true);

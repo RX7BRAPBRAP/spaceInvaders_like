@@ -1,16 +1,8 @@
 import Phaser from "phaser";
 
 class Bonus extends Phaser.GameObjects.Star {
-  constructor(
-    scene,
-    x,
-    y,
-    points = 5,
-    innerRadius = 10,
-    outerRadius = 20,
-    color = 0xffff00,
-  ) {
-    super(scene, x, y, points, innerRadius, outerRadius, color);
+  constructor(scene, x, y) {
+    super(scene, x, y, 5, 10, 20, 0xffff00);
 
     scene.add.existing(this);
     scene.physics.add.existing(this);
