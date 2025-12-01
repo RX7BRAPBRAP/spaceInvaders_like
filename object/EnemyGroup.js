@@ -50,6 +50,22 @@ class EnemyGroup extends Phaser.GameObjects.Group {
         enemy.setActive(true);
         enemy.setVisible(true);
         enemy.setFillStyle(color.color);
+
+        const offset = this.scene.scale.width * 0.1; // 10% de la largeur de la scène
+        const left = Math.max(this.radius, x - offset);
+        const right = Math.min(
+          this.scene.scale.width - this.radius,
+          x + offset,
+        );
+
+        this.scene.tweens.add({
+          targets: enemy,
+          x: { from: left, to: right },
+          duration: 2000,
+          ease: "Quadratic.InOut",
+          yoyo: true,
+          repeat: -1,
+        });
       }
     }
 
