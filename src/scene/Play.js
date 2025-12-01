@@ -9,6 +9,17 @@ class Play extends Phaser.Scene {
     this.enemies = new EnemyGroup(this, 10, 20);
     this.enemies.start();
 
+    this.score = 0;
+    this.lives = 3;
+    this.scoreText = this.add.text(10, 10, "Score: 0", {
+      fontSize: "20px",
+      fill: "#fff",
+    });
+    this.livesText = this.add.text(10, 40, "Vies: 3", {
+      fontSize: "20px",
+      fill: "#fff",
+    });
+
     this.physics.add.overlap(
       this.lasers,
       this.enemies,
