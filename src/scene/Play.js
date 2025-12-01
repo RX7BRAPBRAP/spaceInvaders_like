@@ -38,6 +38,9 @@ class Play extends Phaser.Scene {
     this.input.keyboard.on("keydown-SPACE", () => {
       this.handleFire();
     });
+    this.enemies.on("enemy:bottomReached", () => {
+      this.decrementLives();
+    });
   }
   // maj des deplacements
   update() {
@@ -55,6 +58,8 @@ class Play extends Phaser.Scene {
   handleCollision(laser, enemy) {
     this.lasers.remove(laser, true, true);
     this.enemies.remove(enemy, true, true);
+    this.score += 10;
+    this.scoreText.setText(`Score: ${this.score}`);
   }
 }
 export default Play;
