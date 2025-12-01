@@ -61,5 +61,28 @@ class Play extends Phaser.Scene {
     this.score += 10;
     this.scoreText.setText(`Score: ${this.score}`);
   }
+
+  decrementLives() {
+    this.lives -= 1;
+    if (this.lives < 0) this.lives = 0;
+    this.livesText.setText(`Vies: ${this.lives}`);
+
+    if (this.lives === 0) {
+      this.gameOver();
+    }
+  }
+
+  gameOver() {
+    this.enemies.clear(true, true);
+    this.player.setActive(false);
+    this.player.setVisible(false);
+
+    this.add.text(this.scale.width / 3, this.scale.height / 2, "GAME OVER", {
+      fontSize: "40px",
+      fill: "#ff0000",
+    });
+
+    this.scene.pause();
+  }
 }
 export default Play;

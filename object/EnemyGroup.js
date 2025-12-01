@@ -64,6 +64,7 @@ class EnemyGroup extends Phaser.GameObjects.Group {
         enemiesCopy.forEach((enemy) => {
           if (enemy.y > this.scene.scale.height) {
             this.remove(enemy, true, true);
+            this.emit("enemy:bottomReached", enemy);
           }
         });
       },
